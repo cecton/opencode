@@ -82,6 +82,7 @@ const tui: TuiPlugin = async (api) => {
     if (!sessionID) return
     if (!active.has(sessionID)) return
     errored.add(sessionID)
+    if (event.properties.error?.name === "MessageAbortedError") return
     notify(api, sessionID, sessionErrorMessage(event.properties.error), "error")
   })
 }

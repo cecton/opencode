@@ -251,12 +251,6 @@ describe("internal notifications TUI plugin", () => {
 
     expect(harness.notifications).toEqual([
       {
-        title: "Abort session",
-        message: "Session aborted",
-        notification: { when: "blurred" },
-        sound: { name: "error", when: "always" },
-      },
-      {
         title: "Timeout session",
         message: "Model stopped responding",
         notification: { when: "blurred" },

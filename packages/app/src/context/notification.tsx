@@ -390,7 +390,7 @@ function createServerNotificationState(input: {
         session?.title ??
         (typeof error === "string" ? error : language.t("notification.session.error.fallbackDescription"))
       const href = sessionID ? `/${base64Encode(directory)}/session/${sessionID}` : `/${base64Encode(directory)}`
-      if (settings.notifications.errors()) {
+      if (settings.notifications.errors() && error?.name !== "MessageAbortedError") {
         void platform.notify(language.t("notification.session.error.title"), description, () => input.navigate(href))
       }
     })
